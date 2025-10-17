@@ -1,0 +1,47 @@
+
+{
+  "filterbands1": {
+    "process_id": "filter_bands",
+    "arguments": {
+      "data": {
+        "from_node": "loadcollection1"
+      },
+      "bands": [
+        "red",
+        "green"
+      ]
+    }
+  },
+  "loadcollection1": {
+    "process_id": "load_collection",
+    "arguments": {
+      "id": "SENTINEL2_RADIOMETRY_10M",
+      "spatial_extent": null,
+      "temporal_extent": null
+    }
+  },
+  "reducedimension1": {
+    "process_id": "reduce_dimension",
+    "arguments": {
+      "data": {
+        "from_node": "filterbands1"
+      },
+      "dimension": "spectral_bands",
+      "reducer": {
+        "process_graph": {
+          "arrayelement1": {
+            "arguments": {
+              "data": {
+                "from_parameter": "data"
+              },
+              "index": 0
+            },
+            "process_id": "array_element",
+            "result": true
+          }
+        }
+      }
+    },
+    "result": true
+  }
+}
