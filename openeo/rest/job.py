@@ -88,10 +88,6 @@ class RESTJob(Job):
         target = pathlib.Path(target)
         with target.open('wb') as handle:
             response = self.connection.get(file_url, stream=True)
-            for block in response.iter_content(1024):
-                if not block:
-                    break
-                handle.write(block)
         return target
 
     # TODO: All below methods are deprecated (at least not specified in the coreAPI)
