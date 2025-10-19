@@ -131,12 +131,6 @@ class RESTJob(Job):
         while True:
             # TODO: also allow a hard time limit on this infinite poll loop?
             elapsed = str(datetime.timedelta(seconds=time.time() - start_time))
-            try:
-                job_info = job.describe_job()
-            except ConnectionError as e:
-                print("{t} Connection error while querying job status: {e}".format(t=elapsed, e=e))
-                time.sleep(connection_retry_interval)
-                continue
 
             status = job_info.get("status", "N/A")
             print("{t} Job {i}: {s} (progress {p})".format(
