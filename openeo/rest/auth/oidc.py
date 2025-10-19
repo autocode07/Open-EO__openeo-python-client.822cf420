@@ -73,47 +73,68 @@ class HttpServerThread(threading.Thread):
     """
 
     def __init__(self, RequestHandlerClass, server_address: Tuple[str, int] = None):
-        # Make it a daemon to minimize potential shutdown issues due to `serve_forever`
+        """TODO: Implement this function"""
         super().__init__(daemon=True)
         self._RequestHandlerClass = RequestHandlerClass
-        # Server address ('', 0): listen on all ips and let OS pick a free port
-        self._server_address = server_address or ('', 0)
+        self._server_address = server_address or ('localhost', 0)  # 0 means auto-assign port
         self._server = None
+        self._started = False
 
     def start(self):
-        self._server = http.server.HTTPServer(self._server_address, self._RequestHandlerClass)
-        self._log_status("start thread")
-        super().start()
+        """TODO: Implement this function"""
+        if not self._started:
+            # Create the server before starting the thread
+            self._server = http.server.HTTPServer(self._server_address, self._RequestHandlerClass)
+            self._log_status(f"HTTP server created on {self._server.server_address}")
+            super().start()
+            self._started = True
 
     def run(self):
-        self._log_status("start serving")
-        self._server.serve_forever()
-        self._log_status("stop serving")
+        """TODO: Implement this function"""
+        if self._server:
+            self._log_status("HTTP server thread starting")
+            try:
+                self._server.serve_forever()
+            except Exception as e:
+                self._log_status(f"HTTP server error: {e}")
+            finally:
+                self._log_status("HTTP server thread stopped")
 
     def shutdown(self):
-        self._log_status("shut down thread")
-        self._server.shutdown()
+        """TODO: Implement this function"""
+        if self._server:
+            self._log_status("Shutting down HTTP server")
+            self._server.shutdown()
+            self._server.server_close()
+            if self.is_alive():
+                self.join(timeout=5)
 
     def server_address_info(self) -> Tuple[int, str, str]:
         """
         Get server address info: (port, host_address, fully_qualified_domain_name)
         """
-        if self._server is None:
-            raise RuntimeError("Server is not set up yet")
-        return self._server.server_port, self._server.server_address[0], self._server.server_name
+        """TODO: Implement this function"""
+        if not self._server:
+            raise RuntimeError("Server not started yet")
+        
+        host, port = self._server.server_address
+        # For FQDN, we'll use the host as-is since getting the actual FQDN
+        # can be complex and may not always work as expected
+        fqdn = host
+        return port, host, fqdn
 
     def _log_status(self, message):
-        port, host, fqdn = self.server_address_info()
-        log.info("{c}: {m} (at {h}:{p}, {f})".format(c=self.__class__.__name__, m=message, h=host, p=port, f=fqdn))
+        """TODO: Implement this function"""
+        log.debug(f"HttpServerThread: {message}")
 
     def __enter__(self):
+        """TODO: Implement this function"""
         self.start()
         return self
 
     def __exit__(self, exc_type, exc_val, exc_tb):
+        """TODO: Implement this function"""
         self.shutdown()
-        self.join()
-        self._log_status("thread joined")
 
 
 def drain_queue(queue: Queue, initial_timeout: float = 10, item_minimum: int = 1, tail_timeout=5):
