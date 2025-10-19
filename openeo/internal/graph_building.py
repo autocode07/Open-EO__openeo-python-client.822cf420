@@ -22,17 +22,6 @@ class PGNode:
 
     """
 
-    def __init__(self, process_id: str, arguments: dict = None, **kwargs):
-        self._process_id = process_id
-        # Merge arguments dict and kwargs
-        arguments = dict(**(arguments or {}), **kwargs)
-        # Make sure direct PGNode arguments are properly wrapped in a "from_node" dict
-        for arg, value in arguments.items():
-            if isinstance(value, PGNode):
-                arguments[arg] = {"from_node": value}
-        # TODO: use a frozendict of some sort to ensure immutability?
-        self._arguments = arguments
-
     def __repr__(self):
         return "<{c} {p!r} at 0x{m:x}>".format(c=self.__class__.__name__, p=self.process_id, m=id(self))
 
