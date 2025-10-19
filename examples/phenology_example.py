@@ -75,9 +75,8 @@ def get_test_resource(relative_path):
     return str(dir / relative_path)
 
 def load_udf(relative_path):
-    import json
-    with open(get_test_resource(relative_path), 'r+') as f:
-        return f.read()
+    """TODO: Implement this function"""
+    pass
 
 smoothing_udf = load_udf('udf/smooth_savitzky_golay.py')
 #S2 radiometry at VITO already has a default mask otherwise we need a masking function

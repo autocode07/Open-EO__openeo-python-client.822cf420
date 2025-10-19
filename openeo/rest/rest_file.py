@@ -54,8 +54,5 @@ class RESTFile(File):
         Deletes a user file in the back end.
         :return: status: True if it was successful, False otherwise
         """
-        path = "/users/{}/{}".format(self.connection.userid, self.path)
-
-        resp = self.connection.delete(path)
-
-        return resp.status_code
+        """TODO: Implement this function"""
+        pass

@@ -136,72 +136,59 @@ class FlatGraphNodeIdGenerator:
 
 class GraphFlattener(ProcessGraphVisitor):
 
-    def __init__(self, node_id_generator: FlatGraphNodeIdGenerator = None):
-        super().__init__()
-        self._node_id_generator = node_id_generator or FlatGraphNodeIdGenerator()
-        self._last_node_id = None
-        self._flattened = {}
-        self._argument_stack = []
-        self._node_cache = {}
+    def __init__(self, node_id_generator: FlatGraphNodeIdGenerator=None):
+        """TODO: Implement this function"""
+        pass
 
     def flatten(self, node: PGNode):
         """Consume given nested process graph and return flattened version"""
-        self.accept_node(node)
-        assert len(self._argument_stack) == 0
-        self._flattened[self._last_node_id]["result"] = True
-        return self._flattened
+        """TODO: Implement this function"""
+        pass
 
     def accept_node(self, node: PGNode):
-        # Process reused nodes only first time and remember node id.
-        node_id = id(node)
-        if node_id not in self._node_cache:
-            super()._accept_process(process_id=node.process_id, arguments=node.arguments)
-            self._node_cache[node_id] = self._last_node_id
-        else:
-            self._last_node_id = self._node_cache[node_id]
+        """TODO: Implement this function"""
+        pass
 
     def enterProcess(self, process_id: str, arguments: dict):
-        self._argument_stack.append({})
+        """TODO: Implement this function"""
+        pass
 
     def leaveProcess(self, process_id: str, arguments: dict):
-        node_id = self._node_id_generator.generate(process_id)
-        self._flattened[node_id] = {
-            "process_id": process_id,
-            "arguments": self._argument_stack.pop()
-        }
-        self._last_node_id = node_id
+        """TODO: Implement this function"""
+        pass
 
     def _store_argument(self, argument_id: str, value):
-        self._argument_stack[-1][argument_id] = value
+        """TODO: Implement this function"""
+        pass
 
     def _store_array_element(self, value):
-        self._argument_stack[-1].append(value)
+        """TODO: Implement this function"""
+        pass
 
     def enterArray(self, argument_id: str):
-        array = []
-        self._store_argument(argument_id, array)
-        self._argument_stack.append(array)
+        """TODO: Implement this function"""
+        pass
 
     def leaveArray(self, argument_id: str):
-        self._argument_stack.pop()
+        """TODO: Implement this function"""
+        pass
 
     def arrayElementDone(self, value):
-        self._store_array_element(self._flatten_argument(value))
+        """TODO: Implement this function"""
+        pass
 
     def constantArrayElement(self, value):
-        self._store_array_element(self._flatten_argument(value))
+        """TODO: Implement this function"""
+        pass
 
     def _flatten_argument(self, value):
-        if isinstance(value, dict):
-            if "from_node" in value:
-                value = {"from_node": self._last_node_id}
-            elif "process_graph" in value:
-                pg = value["process_graph"]
-                value = {"process_graph": GraphFlattener(node_id_generator=self._node_id_generator).flatten(pg)}
-        return value
+        """TODO: Implement this function"""
+        pass
 
     def leaveArgument(self, argument_id: str, value):
-        self._store_argument(argument_id, self._flatten_argument(value))
+        """TODO: Implement this function"""
+        pass
 
     def constantArgument(self, argument_id: str, value):
-        self._store_argument(argument_id, value)
+        """TODO: Implement this function"""
+        pass

@@ -72,48 +72,41 @@ class HttpServerThread(threading.Thread):
     Thread that runs a HTTP server (`http.server.HTTPServer`)
     """
 
-    def __init__(self, RequestHandlerClass, server_address: Tuple[str, int] = None):
-        # Make it a daemon to minimize potential shutdown issues due to `serve_forever`
-        super().__init__(daemon=True)
-        self._RequestHandlerClass = RequestHandlerClass
-        # Server address ('', 0): listen on all ips and let OS pick a free port
-        self._server_address = server_address or ('', 0)
-        self._server = None
+    def __init__(self, RequestHandlerClass, server_address: Tuple[str, int]
+        =None):
+        """TODO: Implement this function"""
+        pass
 
     def start(self):
-        self._server = http.server.HTTPServer(self._server_address, self._RequestHandlerClass)
-        self._log_status("start thread")
-        super().start()
+        """TODO: Implement this function"""
+        pass
 
     def run(self):
-        self._log_status("start serving")
-        self._server.serve_forever()
-        self._log_status("stop serving")
+        """TODO: Implement this function"""
+        pass
 
     def shutdown(self):
-        self._log_status("shut down thread")
-        self._server.shutdown()
+        """TODO: Implement this function"""
+        pass
 
-    def server_address_info(self) -> Tuple[int, str, str]:
+    def server_address_info(self) ->Tuple[int, str, str]:
         """
         Get server address info: (port, host_address, fully_qualified_domain_name)
         """
-        if self._server is None:
-            raise RuntimeError("Server is not set up yet")
-        return self._server.server_port, self._server.server_address[0], self._server.server_name
+        """TODO: Implement this function"""
+        pass
 
     def _log_status(self, message):
-        port, host, fqdn = self.server_address_info()
-        log.info("{c}: {m} (at {h}:{p}, {f})".format(c=self.__class__.__name__, m=message, h=host, p=port, f=fqdn))
+        """TODO: Implement this function"""
+        pass
 
     def __enter__(self):
-        self.start()
-        return self
+        """TODO: Implement this function"""
+        pass
 
     def __exit__(self, exc_type, exc_val, exc_tb):
-        self.shutdown()
-        self.join()
-        self._log_status("thread joined")
+        """TODO: Implement this function"""
+        pass
 
 
 def drain_queue(queue: Queue, initial_timeout: float = 10, item_minimum: int = 1, tail_timeout=5):
@@ -164,7 +157,7 @@ class OidcAuthenticator:
     pass
 
 
-class OidcAuthCodePkceAuthenticator(OidcAuthenticator):
+class OidcAuthCodePkceAuthenticator():
     """
     Implementation of OpenID Connect authentication using OAuth Authorization Code Flow with PKCE.
 

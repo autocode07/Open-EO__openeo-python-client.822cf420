@@ -28,9 +28,9 @@ class BearerAuth(OpenEoApiAuthBase):
     """
 
     def __init__(self, bearer: str):
-        self.bearer = bearer
+        """TODO: Implement this function"""
+        pass
 
-    def __call__(self, req: Request) -> Request:
-        # Add bearer authorization header.
-        req.headers['Authorization'] = "Bearer {b}".format(b=self.bearer)
-        return req
+    def __call__(self, req: Request) ->Request:
+        """TODO: Implement this function"""
+        pass

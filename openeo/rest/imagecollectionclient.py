@@ -560,7 +560,8 @@ class ImageCollectionClient(ImageCollection):
         }
         return self.graph_add_process(process_id, args)
 
-    def apply_tiles(self, code: str, runtime="Python", version="latest") -> 'ImageCollection':
+    def apply_tiles(self, code: str, runtime='Python', version='latest'
+        ) ->'ImageCollection':
         """Apply a function to the given set of tiles in this image collection.
 
             This type applies a simple function to one pixel of the input image or image collection.
@@ -574,20 +575,8 @@ class ImageCollectionClient(ImageCollection):
 
             :param code: String representing Python code to be executed in the backend.
         """
-        process_id = 'reduce'
-        args = {
-            'data': {
-                'from_node': self.node_id
-            },
-            'dimension': 'spectral_bands',  # TODO determine dimension based on datacube metadata
-            'binary': False,
-            'reducer': {
-                'callback': {
-                    'udf': self._create_run_udf(code, runtime, version)
-                }
-            }
-        }
-        return self.graph_add_process(process_id, args)
+        """TODO: Implement this function"""
+        pass
 
     def _create_run_udf(self, code, runtime, version):
         return {

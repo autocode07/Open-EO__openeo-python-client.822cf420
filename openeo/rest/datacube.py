@@ -318,8 +318,9 @@ class DataCube(ImageCollection):
     def __mul__(self, other) -> 'DataCube':
         return self.multiply(other)
 
-    def __rmul__(self, other) -> 'DataCube':
-        return self.multiply(other, reverse=True)
+    def __rmul__(self, other) ->'DataCube':
+        """TODO: Implement this function"""
+        pass
 
     def __or__(self, other) -> 'DataCube':
         return self.logical_or(other)

@@ -416,13 +416,13 @@ class ImageCollection(ABC):
     def band_filter(self, bands) -> 'ImageCollection':
         return self.filter_bands(bands=bands)
 
-    def band(self, band_name) -> 'ImageCollection':
+    def band(self, band_name) ->'ImageCollection':
         """Select the given band, as input for subsequent operations.
 
             :param band_name: List of band names or single band name as a string.
             :return: An ImageCollection instance
         """
-        # TODO: does this method have to be defined at the level of the ImageCollection base class? it is only implemented by the rest client
+        """TODO: Implement this function"""
         pass
 
     def merge(self, other: 'ImageCollection') -> 'ImageCollection':
