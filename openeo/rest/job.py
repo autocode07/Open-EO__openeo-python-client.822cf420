@@ -63,13 +63,6 @@ class RESTJob(Job):
         if request.status_code != 202:
             logger.warning("{u} returned with status code {s} instead of 202".format(u=url, s=request.status_code))
 
-    def stop_job(self):
-        """ Stop / cancel job processing."""
-        # DELETE /jobs/{job_id}/results
-        request = self.connection.delete("/jobs/{}/results".format(self.job_id))
-
-        return request.status_code
-
     def list_results(self, type=None):
         """ Get document with download links."""
         # GET /jobs/{job_id}/results
