@@ -136,72 +136,106 @@ class FlatGraphNodeIdGenerator:
 
 class GraphFlattener(ProcessGraphVisitor):
 
-    def __init__(self, node_id_generator: FlatGraphNodeIdGenerator = None):
+    def __init__(self, node_id_generator: FlatGraphNodeIdGenerator=None):
+        """TODO: Implement this function"""
         super().__init__()
         self._node_id_generator = node_id_generator or FlatGraphNodeIdGenerator()
-        self._last_node_id = None
         self._flattened = {}
-        self._argument_stack = []
-        self._node_cache = {}
+        self._node_to_id = {}
+        self._current_arguments = {}
+        self._current_process_id = None
+        self._array_stack = []
 
     def flatten(self, node: PGNode):
         """Consume given nested process graph and return flattened version"""
-        self.accept_node(node)
-        assert len(self._argument_stack) == 0
-        self._flattened[self._last_node_id]["result"] = True
-        return self._flattened
+        """TODO: Implement this function"""
+        self._flattened = {}
+        self._node_to_id = {}
+        result_node_id = self.accept_node(node)
+        return {"process_graph": self._flattened, "result": result_node_id}
 
     def accept_node(self, node: PGNode):
-        # Process reused nodes only first time and remember node id.
-        node_id = id(node)
-        if node_id not in self._node_cache:
-            super()._accept_process(process_id=node.process_id, arguments=node.arguments)
-            self._node_cache[node_id] = self._last_node_id
-        else:
-            self._last_node_id = self._node_cache[node_id]
+        """TODO: Implement this function"""
+        if node in self._node_to_id:
+            return self._node_to_id[node]
+        
+        node_id = self._node_id_generator.generate(node.process_id)
+        self._node_to_id[node] = node_id
+        
+        self.accept_process(node.process_id, node.arguments)
+        
+        return node_id
 
     def enterProcess(self, process_id: str, arguments: dict):
-        self._argument_stack.append({})
+        """TODO: Implement this function"""
+        self._current_process_id = process_id
+        self._current_arguments = {}
 
     def leaveProcess(self, process_id: str, arguments: dict):
-        node_id = self._node_id_generator.generate(process_id)
-        self._flattened[node_id] = {
-            "process_id": process_id,
-            "arguments": self._argument_stack.pop()
-        }
-        self._last_node_id = node_id
+        """TODO: Implement this function"""
+        # Find the node_id for this process
+        for node, node_id in self._node_to_id.items():
+            if (node.process_id == process_id and 
+                node_id not in self._flattened):
+                self._flattened[node_id] = {
+                    "process_id": process_id,
+                    "arguments": self._current_arguments.copy()
+                }
+                break
 
     def _store_argument(self, argument_id: str, value):
-        self._argument_stack[-1][argument_id] = value
+        """TODO: Implement this function"""
+        self._current_arguments[argument_id] = value
 
     def _store_array_element(self, value):
-        self._argument_stack[-1].append(value)
+        """TODO: Implement this function"""
+        if self._array_stack:
+            self._array_stack[-1].append(value)
 
     def enterArray(self, argument_id: str):
-        array = []
-        self._store_argument(argument_id, array)
-        self._argument_stack.append(array)
+        """TODO: Implement this function"""
+        self._array_stack.append([])
 
     def leaveArray(self, argument_id: str):
-        self._argument_stack.pop()
+        """TODO: Implement this function"""
+        if self._array_stack:
+            array_value = self._array_stack.pop()
+            self._store_argument(argument_id, array_value)
 
     def arrayElementDone(self, value):
-        self._store_array_element(self._flatten_argument(value))
+        """TODO: Implement this function"""
+        self._store_array_element(value)
 
     def constantArrayElement(self, value):
-        self._store_array_element(self._flatten_argument(value))
+        """TODO: Implement this function"""
+        self._store_array_element(value)
 
     def _flatten_argument(self, value):
-        if isinstance(value, dict):
-            if "from_node" in value:
-                value = {"from_node": self._last_node_id}
-            elif "process_graph" in value:
-                pg = value["process_graph"]
-                value = {"process_graph": GraphFlattener(node_id_generator=self._node_id_generator).flatten(pg)}
-        return value
+        """TODO: Implement this function"""
+        if isinstance(value, PGNode):
+            return {"from_node": self.accept_node(value)}
+        elif isinstance(value, dict):
+            if "from_node" in value and isinstance(value["from_node"], PGNode):
+                return {"from_node": self.accept_node(value["from_node"])}
+            elif "process_graph" in value and isinstance(value["process_graph"], PGNode):
+                flattened_subgraph = GraphFlattener(self._node_id_generator).flatten(value["process_graph"])
+                return {"process_graph": flattened_subgraph}
+            else:
+                # Regular dict, flatten recursively
+                result = {}
+                for k, v in value.items():
+                    result[k] = self._flatten_argument(v)
+                return result
+        elif isinstance(value, (list, tuple)):
+            return type(value)(self._flatten_argument(v) for v in value)
+        else:
+            return value
 
     def leaveArgument(self, argument_id: str, value):
-        self._store_argument(argument_id, self._flatten_argument(value))
+        """TODO: Implement this function"""
+        flattened_value = self._flatten_argument(value)
+        self._store_argument(argument_id, flattened_value)
 
     def constantArgument(self, argument_id: str, value):
+        """TODO: Implement this function"""
         self._store_argument(argument_id, value)
